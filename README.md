@@ -27,8 +27,3 @@ This is a static site. To view it locally:
 If you want to suggest changes or report issues, edit the files and send a pull request or reach out to the project owner.
 
 ---
-
-Generated on October 5, 2025.
-=======
-# dhruv-ai-portfolio
->>>>>>> ff7c0329676e71c78dcb78d236e4e89d6b471833
