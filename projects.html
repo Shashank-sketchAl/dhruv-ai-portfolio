@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank.AI | Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- === CSS STYLING (Shared Theme + Project Specific) === -->
+    <style>
+        /* --- DARK MODE VARIABLES (Shared) --- */
+        :root {
+            --color-background: #0d1117; 
+            --color-primary: #00dfc0; 
+            --color-secondary: #1f6feb; 
+            --color-text: #c9d1d9; 
+            --color-heading: #ffffff; 
+            --color-card-bg: #161b22;
+            --color-shadow: rgba(0, 223, 192, 0.5); 
+            --color-border-subtle: #30363d;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace; 
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            scroll-behavior: smooth; 
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-heading);
+            margin-block-end: 0.5em;
+        }
+
+        section {
+            padding: 60px 5%;
+            min-block-size: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+            inline-size: 100%;
+            background: rgba(13, 17, 23, 0.95); 
+            backdrop-filter: blur(5px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-block-end: 1px solid var(--color-card-bg);
+        }
+
+        .navbar .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .navbar nav a {
+            margin-inline-start: 25px;
+            font-size: 1em;
+        }
+        .navbar nav a[href="projects.html"] {
+            color: var(--color-primary);
+            border-block-end: 2px solid var(--color-primary);
+        }
+
+        /* --- PROJECTS HEADER --- */
+        .projects-header {
+            padding-block-start: 80px;
+            text-align: center;
+            inline-size: 100%;
+            margin-block-end: 40px;
+        }
+        .projects-header h2 {
+            font-size: 3em;
+            margin-block-end: 10px;
+        }
+        .projects-header p {
+            color: var(--color-text);
+            margin-block-end: 20px;
+        }
+
+        /* --- FILTER BUTTONS (The video's interaction) --- */
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            margin-block-end: 40px;
+            align-items: center;
+        }
+        .filter-btn {
+            background-color: var(--color-card-bg);
+            color: var(--color-text);
+            padding: 10px 20px;
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--color-primary);
+            color: var(--color-background);
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 15px rgba(0, 223, 192, 0.4);
+        }
+
+        /* --- PROJECT GRID --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            inline-size: 100%;
+            max-inline-size: 1200px;
+        }
+
+        .project-card {
+            background-color: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-border-subtle);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+            min-block-size: 350px;
+        }
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--color-shadow);
+        }
+
+        .project-card h3 {
+            font-size: 1.5em;
+            color: var(--color-heading);
+            margin-block-end: 10px;
+        }
+
+        .project-card .category {
+            position: absolute;
+            inset-block-start: 30px;
+            inset-inline-end: 30px;
+            background: var(--color-secondary);
+            color: var(--color-heading);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+        
+        .project-card .tech-stack {
+            margin-block-start: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-block-start: 1px dashed var(--color-border-subtle);
+            padding-block-start: 15px;
+        }
+        .tech-stack span {
+            background-color: #30363d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            color: var(--color-text);
+        }
+
+        .project-card .project-links {
+            margin-block-start: 25px;
+        }
+        .project-links a {
+            display: inline-block;
+            margin-inline-end: 15px;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .no-projects {
+            text-align: center;
+            font-size: 1.2em;
+            color: var(--color-text);
+            padding: 50px;
+            inline-size: 100%;
+            display: none; /* Controlled by JS */
+        }
+        
+        /* FOOTER */
+        footer {
+            margin-block-start: 60px;
+            padding: 20px;
+            background-color: #111;
+            color: var(--color-text);
+            text-align: center;
+            font-size: 0.9rem;
+            border-block-start: 1px solid var(--color-card-bg);
+            inline-size: 100%;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-inline-size: 768px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Shashank.AI</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="projects-page">
+        <div class="projects-header">
+            <h2>My Projects</h2>
+            <p>A showcase of my work in AI, Machine Learning, Backend Development, and Full Stack solutions.</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <span style="color: var(--color-primary);">▼</span>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ai">AI</button>
+            <button class="filter-btn" data-filter="iot">IoT</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="backend">Backend</button>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project-card" data-category="ai web backend">
+                <span class="category">AI</span>
+                <h3>1. Medical Record Interoperability Platform</h3>
+                <p>A comprehensive healthcare solution leveraging AI and FHIR standards for seamless medical record exchange. Built with Flask backend, React frontend, and integrated ML models for data normalization and patient matching.</p>
+                <div class="tech-stack">
+                    <span>Python</span><span>Flask</span><span>React</span><span>AI/ML</span><span>FHIR</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Shashank-sketchAl/medical-record-interoperability-platform" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="iot ai backend">
+                <span class="category">IoT</span>
+                <h3>2. Kheti-Buddy-Smart-farm</h3>
+                <p>IoT-enabled agricultural monitoring system with real-time data visualization. Features TensorFlow Lite models for crop health prediction and Firebase for cloud data management.</p>
+                <div class="tech-stack">
+                    <span>IoT</span><span>Firebase</span><span>TensorFlow Lite</span><span>Python</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Shashank-sketchAl/kheti-buddy-smart-farm" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+            
+            <div class="project-card" data-category="ai backend">
+                <span class="category">AI</span>
+                <h3>3. Jarvis: An AI voice assistant</h3>
+                <p>Intelligent voice assistant powered by Natural Language Processing. Capable of understanding context, executing commands, and learning from user interactions using advanced NLP models.</p>
+                <div class="tech-stack">
+                    <span>Python</span><span>NLP</span><span>Speech Recognition</span><span>AI</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Shashank-sketchAl/jarvis" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+            
+            <div class="project-card" data-category="web backend">
+                <span class="category">Web</span>
+                <h3>4. Ballot-Box (Secure Voting)</h3>
+                <p>A secure digital voting platform designed to ensure transparency and integrity. Implemented using robust backend architecture and MongoDB for data persistence.</p>
+                <div class="tech-stack">
+                    <span>MongoDB</span><span>Backend</span><span>Java/Python</span><span>Security</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/Shashank-sketchAl/BallotBox" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Add more projects here as needed -->
+        </div>
+        
+        <div class="no-projects" id="no-projects-message">No projects found in this category.</div>
+    </section>
+
+    <footer>
+        <p>© 2025 Shashank Singh | Designed for a modern AI Portfolio</p>
+    </footer>
+
+    <!-- === JAVASCRIPT for Filtering and Animations === -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            const noProjectsMessage = document.getElementById('no-projects-message');
+            const projectGrid = document.querySelector('.project-grid');
+
+            let animationDelay = 0;
+
+            function filterProjects(filter) {
+                let projectsVisible = 0;
+                animationDelay = 0;
+                noProjectsMessage.style.display = 'none';
+
+                projectCards.forEach(card => {
+                    const categories = card.getAttribute('data-category').split(' ');
+                    const isVisible = filter === 'all' || categories.includes(filter);
+
+                    card.classList.remove('visible');
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.classList.add('hidden');
+                    
+                    if (isVisible) {
+                        card.classList.remove('hidden');
+                        card.style.animationDelay = `${animationDelay}s`;
+                        card.style.animation = 'none'; 
+                        
+                        // Force reflow to restart animation (or manually set properties)
+                        void card.offsetWidth; 
+                        
+                        card.style.animation = 'fadeIn 0.8s forwards';
+                        animationDelay += 0.1;
+                        projectsVisible++;
+                    }
+                });
+
+                if (projectsVisible === 0) {
+                    noProjectsMessage.style.display = 'block';
+                }
+            }
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+
+                    // Update active button state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    filterProjects(filter);
+                });
+            });
+
+            // Initial load filter
+            filterProjects('all');
+        });
+    </script>
+</body>
+</html>
