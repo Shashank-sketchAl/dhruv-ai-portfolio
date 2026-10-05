@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shashank.AI | About</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <!-- === CSS STYLING (Shared Theme + About Specific) === -->
+    <style>
+        /* --- DARK MODE VARIABLES (Shared) --- */
+        :root {
+            --color-background: #0d1117; 
+            --color-primary: #00dfc0; 
+            --color-secondary: #1f6feb; 
+            --color-text: #c9d1d9; 
+            --color-heading: #ffffff; 
+            --color-card-bg: #161b22;
+            --color-shadow: rgba(0, 223, 192, 0.5); 
+            --color-border-subtle: #30363d;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace; 
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            scroll-behavior: smooth; 
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-heading);
+            margin-block-end: 0.5em;
+        }
+
+        section {
+            padding: 100px 5% 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+            inline-size: 100%;
+            background: rgba(13, 17, 23, 0.95); 
+            backdrop-filter: blur(5px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-block-end: 1px solid var(--color-card-bg);
+        }
+
+        .navbar .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .navbar nav a {
+            margin-inline-start: 25px;
+            font-size: 1em;
+        }
+        .navbar nav a[href="about.html"] {
+            color: var(--color-primary);
+            border-block-end: 2px solid var(--color-primary);
+        }
+
+        /* --- ABOUT HEADER --- */
+        .about-header h2 {
+            font-size: 3em;
+            text-align: center;
+            margin-block-end: 40px;
+        }
+
+        /* --- ABOUT BIO CARD --- */
+        .about-bio-card {
+            background-color: var(--color-card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-border-subtle);
+            max-inline-size: 900px;
+            inline-size: 100%;
+            margin-block-end: 60px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text-content {
+            flex-grow: 1;
+        }
+        
+        .about-bio-card h3 {
+            color: var(--color-primary);
+            font-size: 1.8em;
+            margin-block-end: 15px;
+        }
+        .about-bio-card p {
+            margin-block-end: 15px;
+            font-size: 1.05em;
+        }
+        .about-bio-card strong {
+            color: var(--color-primary);
+        }
+        
+        .profile-icon {
+            font-size: 80px;
+            min-inline-size: 100px;
+            text-align: center;
+        }
+
+
+        /* --- TIMELINE (MY JOURNEY) --- */
+        .journey-section {
+            max-inline-size: 800px;
+            inline-size: 100%;
+            margin-block-end: 60px;
+        }
+        .journey-section h2 {
+            font-size: 2em;
+            margin-block-end: 40px;
+        }
+
+        .timeline {
+            border-inline-start: 3px solid var(--color-primary);
+            padding: 0 0 0 20px;
+            position: relative;
+        }
+
+        .timeline-item {
+            margin-block-end: 40px;
+            padding: 20px;
+            background-color: var(--color-card-bg);
+            border-radius: 8px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform: translateX(0);
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: -28.5px; /* Adjust to align with the border */
+            inset-block-start: 25px;
+            inline-size: 15px;
+            block-size: 15px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            border: 3px solid var(--color-background);
+            z-index: 10;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2em;
+            color: var(--color-primary);
+            margin-block-end: 5px;
+        }
+        .timeline-item p {
+            color: var(--color-text);
+            font-size: 0.95em;
+        }
+
+
+        /* --- TECHNICAL SKILLS --- */
+        .skills-section {
+            max-inline-size: 900px;
+            inline-size: 100%;
+        }
+        .skills-section h2 {
+            font-size: 2em;
+            text-align: center;
+            margin-block-end: 40px;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 40px;
+        }
+
+        .skill-bar-container {
+            margin-block-end: 20px;
+        }
+
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-block-end: 5px;
+        }
+
+        .skill-bar-header span {
+            font-size: 0.9em;
+            color: var(--color-text);
+        }
+
+        .skill-progress-bar {
+            background-color: var(--color-border-subtle);
+            border-radius: 5px;
+            block-size: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            block-size: 100%;
+            background-color: var(--color-primary);
+            inline-size: 0; /* Starts at 0, filled by JS */
+            transition: width 1.5s ease-out;
+            border-radius: 5px;
+        }
+        
+        /* FOOTER */
+        footer {
+            margin-block-start: 60px;
+            padding: 20px;
+            background-color: #111;
+            color: var(--color-text);
+            text-align: center;
+            font-size: 0.9rem;
+            border-block-start: 1px solid var(--color-card-bg);
+            inline-size: 100%;
+        }
+        
+        @media (max-inline-size: 768px) {
+            .about-bio-card {
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+            }
+            .skill-list {
+                grid-template-columns: 1fr;
+            }
+            .timeline {
+                border-inline-start: none;
+                padding-inline-start: 0;
+            }
+            .timeline-item {
+                border-inline-start: 3px solid var(--color-primary);
+                padding-inline-start: 20px;
+            }
+            .timeline-item::before {
+                inset-inline-start: -11.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Shashank.AI</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="about-page">
+        <div class="about-header">
+            <h2>About Me</h2>
+        </div>
+        
+        <!-- Bio Card -->
+        <div class="about-bio-card">
+            <div class="profile-icon">
+                <span style="color: #f7d377;">=É∫ÊG«Ï=É∆+</span> <!-- Yellow/Computer icon -->
+            </div>
+            <div class="about-text-content">
+                <h3>Hello! IG«÷m Shashank Singh =ÉÊÔ</h3>
+                <p>
+                    IG«÷m a <strong>3rd-year B.Tech Computer Science (AI & ML)</strong> student with a deep passion 
+                    for transforming complex data into actionable intelligence. My journey is driven by curiosity 
+                    and a desire to build solutions that make a real impact.
+                </p>
+                <p>
+                    My interests span across <strong>Machine Learning, Computer Vision, Natural Language Processing,</strong> 
+                    and <strong>Backend Development</strong>. I love the challenge of bringing together AI algorithms 
+                    and elegant user interfaces.
+                </p>
+                <p>
+                    When IG«÷m not coding, youG«÷ll find me exploring the latest AI research papers, contributing to 
+                    open-source projects, or experimenting with new technologies. I believe in continuous learning 
+                    and pushing the boundaries of whatG«÷s possible with technology.
+                </p>
+            </div>
+        </div>
+
+        <!-- My Journey Timeline -->
+        <div class="journey-section">
+            <h2>My Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>2023 - Present</h4>
+                    <p><strong>B.Tech CSE (AI & ML)</strong><br>
+                    Shri Ramswaroop Memorial College of Engineering And Management (SRMCEAM)</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2023 - Intermediate</h4>
+                    <p><strong>City Montessori Inter-College</strong><br>
+                    Completed Intermediate (High School) education.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2022 - Started ML Journey</h4>
+                    <p>Deep dive into Machine Learning fundamentals and Python programming.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2021 - First Project</h4>
+                    <p>Built my first full-stack application, marking the start of my development career.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Skills Progress Bars -->
+        <div class="skills-section">
+            <h2>Technical Skills</h2>
+            <div class="skill-list">
+                <!-- Skill 1 -->
+                <div class="skill-bar-container" data-level="90">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">&lt;&gt; Python</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-bar-container" data-level="85">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">&lt;&gt; Java</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-bar-container" data-level="88">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">G‹¢n+≈ Backend Developer</span>
+                        <span class="skill-percentage">88%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-bar-container" data-level="82">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">=É∫· AI Engineer</span>
+                        <span class="skill-percentage">82%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+                <!-- Skill 5 -->
+                <div class="skill-bar-container" data-level="90">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">=É∆+ MongoDB</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+                <!-- Skill 6 -->
+                <div class="skill-bar-container" data-level="87">
+                    <div class="skill-bar-header">
+                        <span style="color: var(--color-primary);">=ÉÓ… Git/GitHub</span>
+                        <span class="skill-percentage">87%</span>
+                    </div>
+                    <div class="skill-progress-bar"><div class="skill-fill"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>-¨ 2025 Shashank Singh | Designed for a modern AI Portfolio</p>
+    </footer>
+
+    <!-- === JAVASCRIPT for Skill Bar Animation === -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillContainers = document.querySelectorAll('.skill-bar-container');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 // Trigger when 50% of the container is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const level = entry.target.getAttribute('data-level');
+                        const fillBar = entry.target.querySelector('.skill-fill');
+                        
+                        // Start the CSS transition to fill the bar
+                        fillBar.style.width = level + '%';
+                        
+                        // Stop observing once animation is triggered
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            skillContainers.forEach(container => {
+                observer.observe(container);
+            });
+        });
+    </script>
+</body>
+</html>

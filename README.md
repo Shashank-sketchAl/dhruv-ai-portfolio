@@ -1,29 +1,16 @@
-<<<<<<< HEAD
-# Shashank Portfolio
+# React + Vite
 
-A simple static personal portfolio website built with plain HTML. It contains a homepage, an about page, a projects page, and a contact page.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Files
+Currently, two official plugins are available:
 
-- `index.html` — Homepage
-- `about.html` — About / bio page
-- `projects.html` — Projects showcase
-- `contact.html` — Contact information / form
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## How to view
+## React Compiler
 
-This is a static site. To view it locally:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Option 1: Open `index.html` in your web browser (double-click the file).
-- Option 2: Serve the folder with a local web server (helpful for relative paths or JavaScript). For example, use your editor's "Live Server" extension or any lightweight static server.
+## Expanding the Oxlint configuration
 
-## Notes for contributors
-
-- No build step or dependencies required — just HTML files.
-- If you add images or assets, place them in a new `assets/` directory and update paths accordingly.
-
-## Contact
-
-If you want to suggest changes or report issues, edit the files and send a pull request or reach out to the project owner.
-
----
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
