@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank.AI | Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <!-- === CSS STYLING (Shared Theme + Contact Specific) === -->
+    <style>
+        /* --- DARK MODE VARIABLES (Shared) --- */
+        :root {
+            --color-background: #0d1117;
+            --color-primary: #00dfc0;
+            --color-secondary: #1f6feb;
+            --color-text: #c9d1d9;
+            --color-heading: #ffffff;
+            --color-card-bg: #161b22;
+            --color-shadow: rgba(0, 223, 192, 0.5);
+            --color-input-bg: #010409;
+            --color-border-subtle: #30363d;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--color-heading);
+            margin-block-end: 0.5em;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+            inline-size: 100%;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-block-end: 1px solid var(--color-card-bg);
+        }
+
+        .navbar .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .navbar nav a {
+            margin-inline-start: 25px;
+            font-size: 1em;
+        }
+
+        .navbar nav a[href="contact.html"] {
+            color: var(--color-primary);
+            border-block-end: 2px solid var(--color-primary);
+        }
+
+        /* --- CONTACT PAGE LAYOUT --- */
+        .contact-page {
+            padding-block-start: 120px;
+            min-block-size: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-block-end: 50px;
+        }
+
+        .contact-page h1 {
+            font-size: 3.5rem;
+            margin-block-end: 15px;
+            text-shadow: 0 0 10px var(--color-primary);
+        }
+
+        .contact-page p.tagline {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            margin-block-end: 50px;
+            max-inline-size: 600px;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            max-inline-size: 1100px;
+            inline-size: 90%;
+            margin: auto;
+        }
+
+        /* === CONTACT FORM STYLES === */
+        .contact-form-card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-border-subtle);
+        }
+
+        .form-group {
+            margin-block-end: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-block-end: 8px;
+            font-size: 0.95em;
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            inline-size: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 8px;
+            background-color: var(--color-input-bg);
+            color: var(--color-text);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 223, 192, 0.3);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-block-size: 120px;
+        }
+
+        .send-message-btn {
+            background-color: var(--color-primary);
+            color: var(--color-background);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .send-message-btn:hover {
+            background-color: #00b89c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--color-shadow);
+        }
+
+        .send-message-btn svg {
+            fill: var(--color-background);
+            inline-size: 18px;
+            block-size: 18px;
+        }
+
+        /* === SIDE INFO CARDS === */
+        .side-info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--color-border-subtle);
+        }
+
+        .info-card h3 {
+            margin-block-end: 20px;
+            font-size: 1.4rem;
+            color: var(--color-primary);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card ul li {
+            margin-block-end: 15px;
+        }
+
+        .info-card ul li a,
+        .info-card p {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-text);
+            font-size: 1em;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .info-card ul li a:hover {
+            color: var(--color-primary);
+            transform: translateX(5px);
+        }
+
+        .info-card ul li svg {
+            fill: var(--color-text);
+            min-inline-size: 20px;
+            min-block-size: 20px;
+            transition: fill 0.3s;
+        }
+
+        .info-card ul li a:hover svg {
+            fill: var(--color-primary);
+        }
+
+        .quick-response p {
+            font-size: 0.95em;
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-block-start: 60px;
+            padding: 20px;
+            background-color: #111;
+            color: var(--color-text);
+            text-align: center;
+            font-size: 0.9rem;
+            border-block-start: 1px solid var(--color-card-bg);
+            inline-size: 100%;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-inline-size: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                inline-size: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Shashank.AI</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <section class="contact-page">
+        <h1>Get In Touch</h1>
+        <p class="tagline">Have a question or want to work together? Let's connect!</p>
+
+        <div class="contact-container">
+
+            <div class="contact-form-card">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Your name..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-message-btn">
+                        Send Message
+                        <!-- Arrow Icon -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                    <p id="formStatus" style="margin-top: 15px; display: none;"></p>
+                </form>
+            </div>
+
+            <!-- Firebase SDKs -->
+            <script type="module">
+                import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+                import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+                // Your web app's Firebase configuration
+                const firebaseConfig = {
+                    apiKey: "AIzaSyAbug_IbzF4dDFywnPo7BhmcVeecp5Hw5o",
+                    authDomain: "dhruv-ai-portfolio.firebaseapp.com",
+                    projectId: "dhruv-ai-portfolio",
+                    storageBucket: "dhruv-ai-portfolio.firebasestorage.app",
+                    messagingSenderId: "76166198782",
+                    appId: "1:76166198782:web:c02705182abf3c1616fcaf"
+                };
+
+                // Initialize Firebase
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+
+                document.getElementById('contactForm').addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+
+                    const statusElement = document.getElementById('formStatus');
+                    const submitButton = this.querySelector('button[type="submit"]');
+
+                    try {
+                        submitButton.disabled = true;
+                        submitButton.innerHTML = 'Sending...';
+
+                        // Add a new document with a generated ID
+                        await addDoc(collection(db, "messages"), {
+                            name: name,
+                            email: email,
+                            message: message,
+                            timestamp: new Date()
+                        });
+
+                        statusElement.textContent = 'Message sent successfully!';
+                        statusElement.style.color = '#00dfc0'; // Primary color
+                        this.reset();
+                    } catch (error) {
+                        console.error('Error adding document: ', error);
+                        statusElement.textContent = 'Failed to send message. Please try again.';
+                        statusElement.style.color = '#ff6b6b'; // Error color
+                    } finally {
+                        statusElement.style.display = 'block';
+                        submitButton.disabled = false;
+                        submitButton.innerHTML = `Send Message 
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>`;
+                    }
+                });
+            </script>
+
+
+            <div class="side-info-cards">
+
+                <div class="info-card connect-me">
+                    <h3>Connect With Me</h3>
+                    <ul>
+                        <li>
+                            <a href="https://github.com/Shashank-sketchAl" target="_blank">
+                                <!-- GitHub Icon -->
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.493.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.333-5.466-5.931 0-1.311.469-2.381 1.236-3.221-.124-.3-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.003.404 2.293-1.552 3.301-1.23 3.301-1.23.653 1.653.242 2.876.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.197-6.094 8.197-11.387c0-6.627-5.372-12-12-12z" />
+                                </svg>
+                                GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/shashank-singh-2b85a02aa/" target="_blank">
+                                <!-- LinkedIn Icon -->
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0zM7.17 20.31H3.66V9.03h3.51v11.28zM5.42 7.54c-1.15 0-2.08-.94-2.08-2.11 0-1.17.93-2.11 2.08-2.11 1.15 0 2.08.94 2.08 2.11 0 1.17-.93 2.11-2.08 2.11zm15.17 12.77h-3.51v-5.6c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.7h-3.51V9.03h3.37v1.54h.05c.47-.9 1.62-1.85 3.33-1.85 3.56 0 4.22 2.34 4.22 5.37v6.22z" />
+                                </svg>
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:singhshashankcg@gmail.com">
+                                <!-- Email Icon -->
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                                Email
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div class="info-card quick-response">
+                    <h3>Quick Response</h3>
+                    <p>I typically respond within 24-48 hours. Looking forward to hearing from you!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>-¬ 2025 Shashank Singh | Designed for a modern AI Portfolio</p>
+    </footer>
+</body>
+
+</html>
