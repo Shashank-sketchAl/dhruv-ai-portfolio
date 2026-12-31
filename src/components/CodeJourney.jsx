@@ -10,27 +10,31 @@ function CodeJourney() {
             The Journey
           </p>
 
-          <h2 className="mt-4 text-4xl font-semibold md:text-5xl">
+          <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
             From code to AI.
           </h2>
 
           <p className="mt-5 leading-7 text-white/50">
-            A look at how my interests evolved from programming fundamentals
-            into machine learning, GenAI, agentic systems and AI research.
+            How my interests have evolved from programming and
+            problem solving into machine learning, GenAI, agentic
+            systems and AI research.
           </p>
         </div>
 
         <div className="relative mt-16">
-          <div className="absolute bottom-0 left-[15px] top-0 w-px bg-white/10" />
+          <div className="absolute bottom-0 left-4 top-0 w-px bg-white/10" />
 
           <div className="space-y-12">
             {journey.map((item, index) => (
-              <motion.div
+              <motion.article
                 key={`${item.year}-${item.title}`}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.04,
+                }}
                 className="relative pl-12"
               >
                 <div className="absolute left-0 top-1 h-8 w-8 rounded-full border border-indigo-400/30 bg-black p-2">
@@ -59,7 +63,7 @@ function CodeJourney() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>

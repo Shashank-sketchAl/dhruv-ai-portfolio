@@ -12,6 +12,7 @@
 
   color: #f8fafc;
   background: #050505;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: #050505;
 }
 
 body {
