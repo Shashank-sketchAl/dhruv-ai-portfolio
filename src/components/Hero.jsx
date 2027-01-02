@@ -73,6 +73,12 @@ function Hero() {
             </a>
           </div>
 
+          <div className="mt-4 flex flex-wrap gap-5 text-sm text-white/60">
+            <a href="/Shashank_Singh_Resume.pdf" download className="hover:text-white">Download Resume</a>
+            <a href="https://github.com/Shashank-sketchAl" target="_blank" rel="noreferrer" className="hover:text-white">GitHub</a>
+            <a href="https://www.linkedin.com/in/shashank-singh-2b85a02aa/" target="_blank" rel="noreferrer" className="hover:text-white">LinkedIn</a>
+          </div>
+
           <div className="mt-12 flex max-w-3xl flex-wrap gap-2">
             {technologies.map((technology) => (
               <span

@@ -1,7 +1,28 @@
 export const projects = [
   {
+  "id": "ai-career-agent",
+  "number": "01",
+  "title": "AI Career Agent",
+  "subtitle": "AI-Powered Career Guidance Platform",
+  "category": "GenAI / Full Stack",
+  "status": "Completed",
+  "description": "Compares a resume PDF with a job description, identifies skill gaps, computes a weighted match score and generates a career roadmap.",
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "Gemini API",
+    "React"
+  ],
+  "problem": "Students often do not know how well their resume fits a role or what to learn next.",
+  "approach": "Text is extracted from the resume, compared with the job description using the Gemini API, and turned into prioritised skills and a roadmap.",
+  "github": "https://github.com/Shashank-sketchAl/ai-career-agent",
+  "demo": "https://frontend-psi-navy-3dglne6ox0.vercel.app",
+  "featured": true
+},
+
+  {
     id: "asd-genai",
-    number: "01",
+    number: "02",
     title: "ASD + GenAI",
     subtitle:
       "Early Detection of Autism Spectrum Disorder using Machine Learning with GenAI",
@@ -29,7 +50,7 @@ export const projects = [
 
   {
     id: "gap-finder",
-    number: "02",
+    number: "03",
     title: "Gap Finder",
     subtitle:
       "Agentic ML Fairness Auditing for Tabular Models",
@@ -55,7 +76,7 @@ export const projects = [
 
   {
     id: "agentic-honeypot",
-    number: "03",
+    number: "04",
     title: "Agentic Honeypot",
     subtitle: "AI-powered Scam Detection API",
     category: "GenAI / Backend",
@@ -80,7 +101,7 @@ export const projects = [
 
   {
     id: "medical-record",
-    number: "04",
+    number: "05",
     title: "Medical Record Interoperability",
     subtitle:
       "Healthcare Data & Interoperability Platform",
@@ -99,39 +120,40 @@ export const projects = [
       "Healthcare information can be fragmented across systems, making structured interoperability important for useful digital health applications.",
     approach:
       "The project explores structured healthcare information and interoperability concepts through a web-based platform.",
-    github: "",
+    github: "https://github.com/Shashank-sketchAl/medical-record-interoperability-platform",
     demo: "",
     featured: false,
   },
 
   {
     id: "customer-churn",
-    number: "05",
+    number: "06",
     title: "Customer Churn Prediction",
     subtitle: "Machine Learning Classification",
     category: "Machine Learning",
     status: "Completed",
     description:
-      "A machine-learning project focused on predicting customer churn through preprocessing, feature analysis, model training and evaluation.",
+      "Predicts telecom customer churn with a Random Forest model (79.4% test accuracy), served by FastAPI to a Next.js dashboard.",
     technologies: [
       "Python",
       "Pandas",
       "Scikit-learn",
       "Random Forest",
-      "XGBoost",
+      "FastAPI",
+      "Next.js",
     ],
     problem:
       "Businesses need to identify customers who may leave so that retention strategies can be considered earlier.",
     approach:
       "Customer data is cleaned and explored before preprocessing, feature preparation, model training and classification evaluation.",
-    github: "",
-    demo: "",
-    featured: false,
+    github: "https://github.com/Shashank-sketchAl/customer-churn-prediction",
+    demo: "https://customer-churn-prediction-coral.vercel.app",
+    featured: true,
   },
 
   {
     id: "cricnomics",
-    number: "06",
+    number: "07",
     title: "CricNomics",
     subtitle: "IPL Player Auction Analysis",
     category: "Data Science / ML",
