@@ -26,6 +26,14 @@ function Certifications() {
               transition={{ duration: 0.35, delay: index * 0.05 }}
               className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6"
             >
+              <a href={certificate.credentialUrl} target="_blank" rel="noreferrer">
+                <img
+                  src={certificate.credentialUrl}
+                  alt={`${certificate.title} certificate`}
+                  className="mb-5 aspect-[4/3] w-full rounded-xl bg-white object-contain"
+                />
+              </a>
+
               <div className="flex gap-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/20 bg-indigo-400/10">
                   <Award
